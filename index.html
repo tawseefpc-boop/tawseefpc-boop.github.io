@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T.B.H. Tawseef — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       THEME VARIABLES (DARK & LIGHT)
+    ========================================= */
+    :root {
+      --bg: #050814;
+      --bg-secondary: #0b1124;
+      --surface: rgba(15, 23, 46, 0.62);
+      --surface-strong: rgba(12, 18, 38, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --glow-color: rgba(34, 211, 238, 0.22);
+      --dock-bg: rgba(10, 15, 32, 0.82);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    [data-theme="light"] {
+      --bg: #eef2f9;
+      --bg-secondary: #e2e8f4;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --glow-color: rgba(139, 92, 246, 0.18);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+
+    body {
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* =========================================
+       MULTI-COLOR AMBIENT BACKGROUND + MOUSE GLOW
+    ========================================= */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.32;
+      animation: floatOrb 16s infinite alternate ease-in-out;
+    }
+
+    [data-theme="light"] .orb {
+      opacity: 0.2;
+    }
+
+    .orb-1 { width: 420px; height: 420px; background: var(--cyan); top: -120px; left: -100px; }
+    .orb-2 { width: 460px; height: 460px; background: var(--violet); bottom: -140px; right: -120px; animation-delay: -5s; }
+    .orb-3 { width: 320px; height: 320px; background: var(--rose); top: 42%; left: 48%; animation-delay: -9s; }
+    .orb-4 { width: 280px; height: 280px; background: var(--emerald); bottom: 18%; left: 10%; animation-delay: -12s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -35px) scale(1.12); }
+    }
+
+    #mouseGlow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        480px circle at var(--mx) var(--my),
+        var(--glow-color),
+        transparent 62%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* =========================================
+       TOP HEADER
+    ========================================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      padding: 14px clamp(18px, 4vw, 52px);
+      backdrop-filter: blur(18px) saturate(140%);
+      background: linear-gradient(to bottom, rgba(5, 8, 20, 0.82), rgba(5, 8, 20, 0.38), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+    }
+
+    [data-theme="light"] .topbar {
+      background: linear-gradient(to bottom, rgba(238, 242, 249, 0.78), transparent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.16);
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(-4deg) scale(1.06);
+    }
+
+    .brand-text {
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1.5px;
+    }
+
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       MAIN STAGE & PAGE TRANSITIONS
+    ========================================= */
+    .stage {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px 135px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .stage::before {
+      content: '';
+      position: fixed;
+      left: 50%;
+      top: 82px;
+      width: min(900px, 80vw);
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.32), rgba(139, 92, 246, 0.32), transparent);
+      pointer-events: none;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+    }
+
+    .page.active {
+      display: block;
+      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =========================================
+       MOUSE-FOLLOW GLOW AUTO-TYPING TEXT
+    ========================================= */
+    .glow-type {
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        #ffffff 0%,
+        var(--cyan) 35%,
+        var(--violet) 70%,
+        var(--emerald) 100%
+      );
+      background-attachment: fixed;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25));
+    }
+
+    [data-theme="light"] .glow-type {
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        #0284c7 0%,
+        #6d28d9 45%,
+        #0f172a 100%
+      );
+      background-attachment: fixed;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: none;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 3px;
+      color: var(--cyan);
+      animation: blink 0.75s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* =========================================
+       HOME LAYOUT (DESKTOP 2-COL, MOBILE STACK)
+    ========================================= */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .home-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .intro-paragraph {
+      background:
+        linear-gradient(135deg, rgba(34, 211, 238, 0.055), rgba(139, 92, 246, 0.035)),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      backdrop-filter: blur(18px);
+      line-height: 1.75;
+      color: var(--muted);
+      font-size: 0.96rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-paragraph::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--cyan), var(--violet), var(--rose));
+    }
+
+    /* =========================================
+       CENTURION BLACK TITANIUM VIRTUAL CARD
+    ========================================= */
+    .card-scene {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1.586 / 1;
+      perspective: 1400px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .black-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 18px;
+    }
+
+    .black-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at 22% 18%, #262932 0%, #0d0e13 48%, #040406 100%);
+      border: 1px solid rgba(218, 224, 236, 0.32);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.9);
+      color: #e5e7eb;
+    }
+
+    /* Holographic metallic sheen */
+    .card-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--cx, 50%) var(--cy, 50%),
+        rgba(255, 255, 255, 0.16),
+        rgba(192, 206, 226, 0.05) 35%,
+        transparent 68%
+      );
+      mix-blend-mode: screen;
+      z-index: 4;
+    }
+
+    /* Centurion-inspired Platinum Geometric Frame */
+    .card-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1.5px solid rgba(212, 220, 232, 0.42);
+      border-radius: 11px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card-frame::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(212, 220, 232, 0.24);
+      border-radius: 8px;
+    }
+
+    /* Engraved Center TBH Medallion Watermark */
+    .card-medallion {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 155px;
+      height: 155px;
+      opacity: 0.11;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-front-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 20px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-edition {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      color: #d6dde8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .card-edition span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 2px;
+      color: #8f99aa;
+      margin-top: 2px;
+    }
+
+    .card-tbh-logo {
+      width: 56px;
+      height: 36px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+    }
+
+    .card-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    /* Platinum EMV Chip */
+    .emv-chip {
+      width: 48px;
+      height: 36px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #f3f4f6 0%, #9ca3af 38%, #e5e7eb 62%, #6b7280 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      position: relative;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .emv-chip::before,
+    .emv-chip::after {
+      content: '';
+      position: absolute;
+      border: 1px solid rgba(30, 34, 42, 0.55);
+    }
+
+    .emv-chip::before {
+      inset: 8px 0;
+      border-left: none;
+      border-right: none;
+    }
+
+    .emv-chip::after {
+      inset: 0 15px;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .chip-core {
+      position: absolute;
+      inset: 9px 16px;
+      border: 1px solid rgba(30, 34, 42, 0.6);
+      border-radius: 3px;
+    }
+
+    .contactless-icon {
+      color: rgba(214, 221, 232, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-holder {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8d1de 58%, #8b95a5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.95));
+    }
+
+    .skill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.61rem;
+      letter-spacing: 0.4px;
+      color: #dbe3ef;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 220, 232, 0.22);
+    }
+
+    .flip-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      color: rgba(212, 220, 232, 0.55);
+      letter-spacing: 0.8px;
+      z-index: 4;
+    }
+
+    /* CARD BACK FACE */
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    .mag-stripe {
+      width: 100%;
+      height: 42px;
+      margin-top: 18px;
+      background: linear-gradient(180deg, #000000 0%, #14161d 50%, #000000 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      z-index: 3;
+    }
+
+    .card-back-body {
+      position: relative;
+      z-index: 3;
+      padding: 12px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: calc(100% - 60px);
+      justify-content: space-between;
+    }
+
+    .sig-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sig-strip {
+      flex: 1;
+      height: 28px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #d8dee9,
+        #d8dee9 6px,
+        #c5cedd 6px,
+        #c5cedd 12px
+      );
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      color: #111827;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+    }
+
+    .cvv-box {
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: #090d16;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .cvv-box span {
+      font-size: 0.56rem;
+      color: #475569;
+      margin-right: 4px;
+    }
+
+    .back-info-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #dbe3ef;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .back-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .back-contact-item svg {
+      width: 14px;
+      height: 14px;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .qr-wrap {
+      width: 66px;
+      height: 66px;
+      padding: 5px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .back-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: #94a3b8;
+      letter-spacing: 1.2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 6px;
+    }
+
+    /* =========================================
+       HOME RIGHT (PHOTO + HERO TITLES)
+    ========================================= */
+    .home-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .photo-ring {
+      position: relative;
+      width: 182px;
+      height: 182px;
+      border-radius: 50%;
+      padding: 5px;
+      background: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--rose), var(--emerald), var(--cyan));
+      animation: spinBorder 8s linear infinite;
+      box-shadow: 0 0 42px rgba(34, 211, 238, 0.28);
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-secondary);
+      animation: spinBorderReverse 8s linear infinite;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    @keyframes spinBorderReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1.5rem;
+    }
+
+    .photo-fallback small {
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .role-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 600;
+      min-height: 46px;
+      backdrop-filter: blur(10px);
+    }
+
+    .role-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      color: #04101d;
+      background: linear-gradient(135deg, var(--cyan), #60a5fa, var(--violet));
+      box-shadow: 0 10px 26px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(139, 92, 246, 0.38);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    /* =========================================
+       SHARED SECTION HEADERS & PREMIUM GRIDS
+    ========================================= */
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+      padding: 0 20px;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin-top: 10px;
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+
+    .section-copy {
+      max-width: 680px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .info-grid,
+    .project-grid,
+    .skills-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .glass-card {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 55%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(18px) saturate(125%);
+    }
+
+    .info-card {
+      text-align: center;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 1.65rem;
+      margin-bottom: 5px;
+    }
+
+    .info-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .about-text {
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .about-text p + p {
+      margin-top: 14px;
+    }
+
+    .value-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .value-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .value-list li::before {
+      content: '◆';
+      color: var(--violet);
+      font-size: 0.72rem;
+      margin-top: 5px;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--rose));
+    }
+
+    .project-number {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(148, 163, 184, 0.38);
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.9rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 0.9rem;
+    }
+
+    .skill-head span:last-child {
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .skill-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 22px;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--cyan);
+      transform: translateX(4px);
+    }
+
+    .contact-link svg {
+      width: 19px;
+      height: 19px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 13px 14px;
+      outline: none;
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .bottom-dock {
+      position: fixed;
+      z-index: 60;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.055), transparent),
+        var(--dock-bg);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(34, 211, 238, 0.025);
+      backdrop-filter: blur(22px) saturate(150%);
+    }
+
+    .dock-btn {
+      min-width: 76px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .dock-btn span {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .dock-btn:hover,
+    .dock-btn.active {
+      background: var(--surface);
+      color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .home-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .home-grid {
+        gap: 34px;
+      }
+
+      .card-scene {
+        margin: 0 auto;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .brand-text {
+        display: none;
+      }
+
+      .theme-btn {
+        padding: 9px 11px;
+      }
+
+      .theme-btn span {
+        display: none;
+      }
+
+      .stage {
+        padding: 82px 16px 118px;
+        align-items: flex-start;
+      }
+
+      .info-grid,
+      .project-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-scene {
+        max-width: 410px;
+      }
+
+      .card-front-content {
+        padding: 15px 18px 14px;
+      }
+
+      .card-holder {
+        font-size: clamp(0.82rem, 4vw, 1.18rem);
+      }
+
+      .bottom-dock {
+        width: calc(100% - 20px);
+        justify-content: space-between;
+        bottom: 10px;
+      }
+
+      .dock-btn {
+        min-width: 0;
+        flex: 1;
+        padding: 7px 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div id="mouseGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" data-page="home" aria-label="Go to home">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="36" height="36" role="img">
+          <text x="24" y="31" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="18" font-weight="700">TBH</text>
+        </svg>
+      </span>
+      <span class="brand-text">T.B.H. Tawseef<span>Creative Developer</span></span>
+    </a>
+
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+      <span id="themeLabel">Light</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <section class="page active" id="home" aria-labelledby="home-title">
+      <div class="home-grid">
+        <div class="home-left">
+          <div class="intro-paragraph">
+            I build polished digital experiences that combine clean code, thoughtful interaction, and distinctive visual design.
+          </div>
+
+          <div class="card-scene" id="cardScene" role="button" tabindex="0" aria-label="Flip portfolio card">
+            <div class="black-card" id="blackCard">
+              <article class="card-face card-front">
+                <div class="card-sheen"></div>
+                <div class="card-frame"></div>
+                <svg class="card-medallion" viewBox="0 0 155 155" aria-hidden="true">
+                  <circle cx="77.5" cy="77.5" r="67" fill="none" stroke="#dbe3ef" stroke-width="2"/>
+                  <circle cx="77.5" cy="77.5" r="52" fill="none" stroke="#dbe3ef" stroke-width="1"/>
+                  <text x="77.5" y="88" text-anchor="middle" fill="#dbe3ef" font-family="Cinzel, serif" font-size="36" font-weight="700">TBH</text>
+                </svg>
+
+                <div class="card-front-content">
+                  <div class="card-top">
+                    <div class="card-edition">CREATIVE<span>PORTFOLIO / 2026</span></div>
+                    <svg class="card-tbh-logo" viewBox="0 0 56 36" aria-hidden="true">
+                      <text x="28" y="26" text-anchor="middle" fill="#e5e7eb" font-family="Cinzel, serif" font-size="20" font-weight="700">TBH</text>
+                    </svg>
+                  </div>
+
+                  <div class="card-mid">
+                    <div class="emv-chip"><div class="chip-core"></div></div>
+                    <div class="contactless-icon" aria-label="Contactless">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M8 8.5a5.5 5.5 0 0 1 0 7"/>
+                        <path d="M12 5.5a9.5 9.5 0 0 1 0 13"/>
+                        <path d="M16 2.5a14 14 0 0 1 0 19"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="card-bottom">
+                    <div class="card-holder">T.B.H. TAWSEEF</div>
+                    <div class="skill-row">
+                      <span class="skill-pill">Creative</span>
+                      <span class="skill-pill">UI/UX</span>
+                      <span class="skill-pill">Web</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="flip-hint">CLICK TO FLIP</span>
+              </article>
+
+              <article class="card-face card-back">
+                <div class="card-sheen"></div>
+                <div class="card-frame"></div>
+                <div class="mag-stripe"></div>
+                <div class="card-back-body">
+                  <div class="sig-row">
+                    <div class="sig-strip">Tawseef</div>
+                    <div class="cvv-box"><span>AUTH</span>TBH</div>
+                  </div>
+                  <div class="back-info-grid">
+                    <div class="back-contacts">
+                      <div class="back-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+                        <span>Project enquiries</span>
+                      </div>
+                      <div class="back-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                        <span>Available for projects</span>
+                      </div>
+                    </div>
+                    <div class="qr-wrap" aria-label="QR code placeholder">
+                      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                        <rect width="56" height="56" fill="#fff"/>
+                        <rect x="4" y="4" width="14" height="14" fill="#111827"/><rect x="38" y="4" width="14" height="14" fill="#111827"/><rect x="4" y="38" width="14" height="14" fill="#111827"/>
+                        <rect x="8" y="8" width="6" height="6" fill="#fff"/><rect x="42" y="8" width="6" height="6" fill="#fff"/><rect x="8" y="42" width="6" height="6" fill="#fff"/>
+                        <path d="M22 4h12v4H22zm0 8h4v8h-4zm8 4h8v8h-8zm-8 8h12v4H22zm16 0h8v8h-8zM22 36h8v8h-8zm12 8h4v8h-4zm8-8h10v4H42z" fill="#111827"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="back-footer"><span>T.B.H. / MEMBER</span><span>CREATIVE ID 2026</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-right">
+          <div class="photo-ring">
+            <div class="photo-inner">
+              <img id="profilePhoto" src="" alt="T.B.H. Tawseef" hidden>
+              <div class="photo-fallback" id="photoFallback">
+                TBH
+                <small>PORTFOLIO</small>
+              </div>
+            </div>
+          </div>
+          <div class="hero-eyebrow">Hello, I'm</div>
+          <h1 class="hero-title" id="home-title"><span class="glow-type typing-cursor" id="typedName">T.B.H. Tawseef</span></h1>
+          <div class="role-box"><span class="role-dot"></span><span id="typedRole">Creative Developer</span></div>
+          <div class="hero-actions">
+            <button class="btn-primary" type="button" data-page="projects">View Projects</button>
+            <button class="btn-outline" type="button" data-page="contact">Contact Me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <div class="section-kicker">About Me</div>
+        <h2 class="section-title" id="about-title"><span class="glow-type">Design with purpose</span></h2>
+        <p class="section-copy">A focused creative developer crafting clear, accessible, and memorable experiences.</p>
+      </div>
+      <div class="info-grid">
+        <div class="glass-card info-card"><strong>UI / UX</strong><span>Visual & interaction design</span></div>
+        <div class="glass-card info-card"><strong>Front-end</strong><span>Responsive implementation</span></div>
+        <div class="glass-card info-card"><strong>Creative</strong><span>Distinctive digital experiences</span></div>
+      </div>
+      <div class="about-grid" style="margin-top:22px">
+        <article class="glass-card about-text">
+          <p>I combine visual design with front-end development to turn ideas into responsive and easy-to-use digital products.</p>
+          <p>My approach is simple: understand the goal, remove unnecessary complexity, and build an experience that feels polished on every screen.</p>
+        </article>
+        <article class="glass-card">
+          <ul class="value-list">
+            <li>Clean, maintainable implementation</li>
+            <li>Responsive and accessible interfaces</li>
+            <li>Consistent visual systems</li>
+            <li>Fast, thoughtful iteration</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div class="section-kicker">Selected Work</div>
+        <h2 class="section-title" id="projects-title"><span class="glow-type">Recent projects</span></h2>
+        <p class="section-copy">A selection of interface and development concepts built around usability and visual quality.</p>
+      </div>
+      <div class="project-grid">
+        <article class="glass-card project-card">
+          <span class="project-number">01</span>
+          <h3>Portfolio Experience</h3>
+          <p>A cinematic personal portfolio with theme switching, animated cards, and responsive layouts.</p>
+          <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+        <article class="glass-card project-card">
+          <span class="project-number">02</span>
+          <h3>Creative Landing Page</h3>
+          <p>A conversion-focused landing page featuring strong typography and layered visual motion.</p>
+          <div class="tag-row"><span class="tag">UI Design</span><span class="tag">Responsive</span></div>
+        </article>
+        <article class="glass-card project-card">
+          <span class="project-number">03</span>
+          <h3>Interactive Dashboard</h3>
+          <p>A clean dashboard concept for organizing data, workflows, and actionable information.</p>
+          <div class="tag-row"><span class="tag">UX</span><span class="tag">Components</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <div class="section-kicker">Capabilities</div>
+        <h2 class="section-title" id="skills-title"><span class="glow-type">Skills & tools</span></h2>
+        <p class="section-copy">Core capabilities across interface design and front-end implementation.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="glass-card">
+          <div class="skill-head"><span>HTML & CSS</span><span>90%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="width:90%"></div></div>
+        </div>
+        <div class="glass-card">
+          <div class="skill-head"><span>JavaScript</span><span>80%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="width:80%"></div></div>
+        </div>
+        <div class="glass-card">
+          <div class="skill-head"><span>UI / UX Design</span><span>85%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="width:85%"></div></div>
+        </div>
+        <div class="glass-card">
+          <div class="skill-head"><span>Responsive Design</span><span>88%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="width:88%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <div class="section-kicker">Get in Touch</div>
+        <h2 class="section-title" id="contact-title"><span class="glow-type">Start a conversation</span></h2>
+        <p class="section-copy">Have an idea or a project in mind? Let's create something memorable.</p>
+      </div>
+      <div class="contact-grid">
+        <aside class="glass-card contact-links">
+          <a class="contact-link" href="#contact" data-page="contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            <span>Add your email address</span>
+          </a>
+          <a class="contact-link" href="#home" data-page="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <span>Portfolio / Creative Developer</span>
+          </a>
+        </aside>
+        <form class="glass-card contact-form" id="contactForm">
+          <label><span class="sr-only">Name</span><input name="name" type="text" placeholder="Your name" required></label>
+          <label><span class="sr-only">Email</span><input name="email" type="email" placeholder="Email address" required></label>
+          <label><span class="sr-only">Message</span><textarea name="message" placeholder="Tell me about your project" required></textarea></label>
+          <button class="btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-dock" aria-label="Primary navigation">
+    <button class="dock-btn active" type="button" data-page="home"><span>⌂</span>Home</button>
+    <button class="dock-btn" type="button" data-page="about"><span>◎</span>About</button>
+    <button class="dock-btn" type="button" data-page="projects"><span>◇</span>Projects</button>
+    <button class="dock-btn" type="button" data-page="skills"><span>✦</span>Skills</button>
+    <button class="dock-btn" type="button" data-page="contact"><span>✉</span>Contact</button>
+  </nav>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const pages = document.querySelectorAll('.page');
+    const dockButtons = document.querySelectorAll('.dock-btn');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const isLight = theme === 'light';
+      themeIcon.textContent = isLight ? '☾' : '☀';
+      themeLabel.textContent = isLight ? 'Dark' : 'Light';
+      themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      try { localStorage.setItem('portfolio-theme', theme); } catch (_) {}
+    }
+
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('portfolio-theme') || 'dark'; } catch (_) {}
+    setTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    function showPage(pageId) {
+      pages.forEach(page => page.classList.toggle('active', page.id === pageId));
+      dockButtons.forEach(button => button.classList.toggle('active', button.dataset.page === pageId));
+      document.querySelectorAll('.brand[data-page]').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + pageId);
+    }
+
+    document.querySelectorAll('[data-page]').forEach(control => {
+      control.addEventListener('click', event => {
+        event.preventDefault();
+        showPage(control.dataset.page);
+      });
+    });
+
+    const initialPage = location.hash.slice(1);
+    if ([...pages].some(page => page.id === initialPage)) showPage(initialPage);
+    window.addEventListener('hashchange', () => {
+      const pageId = location.hash.slice(1);
+      if ([...pages].some(page => page.id === pageId)) showPage(pageId);
+    });
+
+    const cardScene = document.getElementById('cardScene');
+    const blackCard = document.getElementById('blackCard');
+
+    function flipCard() {
+      blackCard.classList.toggle('flipped');
+    }
+
+    cardScene.addEventListener('click', flipCard);
+    cardScene.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flipCard();
+      }
+    });
+
+    cardScene.addEventListener('pointermove', event => {
+      const rect = cardScene.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      cardScene.style.setProperty('--cx', x + '%');
+      cardScene.style.setProperty('--cy', y + '%');
+    });
+
+    window.addEventListener('pointermove', event => {
+      root.style.setProperty('--mx', event.clientX + 'px');
+      root.style.setProperty('--my', event.clientY + 'px');
+    });
+
+    const profilePhoto = document.getElementById('profilePhoto');
+    const photoFallback = document.getElementById('photoFallback');
+    profilePhoto.addEventListener('error', () => {
+      profilePhoto.hidden = true;
+      photoFallback.style.display = 'flex';
+    });
+    photoFallback.style.display = 'flex';
+
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      submitButton.textContent = 'Message ready';
+      submitButton.disabled = true;
+      setTimeout(() => {
+        submitButton.textContent = 'Send Message';
+        submitButton.disabled = false;
+        contactForm.reset();
+      }, 2200);
+    });
+  </script>
+</body>
+</html>
